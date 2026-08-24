@@ -1,0 +1,24 @@
+# Environment / secrets
+.env
+.env.*
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# User uploads
+/uploads/*
+
+# Keep uploads directory
+!/uploads/.gitkeep
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
