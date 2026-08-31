@@ -1,0 +1,17 @@
+{
+    "name": "home-pizza-pasta/antiparos",
+    "description": "Website, CMS and reservation system for Home Pizza & Pasta Antiparos",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "vlucas/phpdotenv": "^5.7"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

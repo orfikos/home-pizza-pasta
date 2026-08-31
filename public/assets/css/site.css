@@ -1,0 +1,2038 @@
+/* ==========================================================================
+   HOME ANTIPAROS — PUBLIC SITE
+   ========================================================================== */
+
+:root {
+    --color-bg: #f5f3e9;
+    --color-surface: #ffffff;
+
+    --color-sage: #d8d8b7;
+    --color-sage-soft: #e7e7d3;
+    --color-sage-dark: #7f8467;
+
+    --color-text: #414345;
+    --color-muted: #777974;
+    --color-border: #dcddd5;
+
+    --container-width: 1200px;
+
+    --transition-fast: 180ms ease;
+}
+
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--color-text);
+    background: var(--color-bg);
+
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+
+    background: rgba(245, 243, 233, 0.96);
+
+    border-bottom: 1px solid var(--color-border);
+
+    backdrop-filter: blur(8px);
+}
+
+.site-header-inner {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    min-height: 92px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        auto
+        1fr
+        auto;
+
+    align-items: center;
+
+    gap: 2rem;
+}
+
+
+/* ==========================================================================
+   Brand
+   ========================================================================== */
+
+.site-brand {
+    display: inline-grid;
+
+    justify-items: center;
+
+    line-height: 1;
+
+    text-decoration: none;
+
+    color: var(--color-text);
+}
+
+.site-brand-script {
+    font-family:
+        "Segoe Script",
+        "Brush Script MT",
+        cursive;
+
+    font-size: 2rem;
+    font-weight: 400;
+
+    letter-spacing: -0.05em;
+}
+
+.site-brand-location {
+    margin-top: 0.15rem;
+
+    font-size: 0.72rem;
+
+    letter-spacing: 0.35em;
+    text-transform: lowercase;
+}
+
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.site-nav {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 1.75rem;
+}
+
+.site-nav a {
+    position: relative;
+
+    padding: 0.35rem 0;
+
+    font-size: 0.95rem;
+
+    text-decoration: none;
+}
+
+.site-nav a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 1px;
+
+    background: var(--color-sage-dark);
+
+    transform: scaleX(0);
+
+    transform-origin: center;
+
+    transition: transform var(--transition-fast);
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+
+/* ==========================================================================
+   Header Actions
+   ========================================================================== */
+
+.site-header-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 1.25rem;
+}
+
+.language-switcher {
+    display: flex;
+
+    align-items: center;
+
+    gap: 0.35rem;
+
+    color: var(--color-muted);
+
+    font-size: 0.8rem;
+}
+
+.language-option {
+    padding: 0;
+
+    background: none;
+    border: 0;
+
+    color: inherit;
+
+    cursor: pointer;
+}
+
+.language-option.is-active {
+    color: var(--color-text);
+
+    font-weight: 700;
+}
+
+.site-book-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+
+    padding: 0.7rem 1.15rem;
+
+    color: var(--color-text);
+    text-decoration: none;
+
+    background: var(--color-sage);
+
+    border: 1px solid transparent;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.site-book-button:hover {
+    background: var(--color-sage-soft);
+
+    border-color: var(--color-sage-dark);
+}
+
+
+/* ==========================================================================
+   Main Layout
+   ========================================================================== */
+
+.site-main {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    margin: 0 auto;
+
+    padding: 5rem 0;
+}
+
+.site-section {
+    padding: 5rem 0;
+}
+
+.site-section-header {
+    margin-bottom: 2.5rem;
+}
+
+.site-eyebrow {
+    margin: 0 0 0.75rem;
+
+    color: var(--color-sage-dark);
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+}
+
+.site-title {
+    margin: 0;
+
+    max-width: 850px;
+
+    font-size: clamp(
+        2.8rem,
+        7vw,
+        6.5rem
+    );
+
+    line-height: 0.95;
+
+    font-weight: 500;
+
+    letter-spacing: -0.04em;
+}
+
+.site-intro {
+    max-width: 700px;
+
+    margin-top: 1.5rem;
+
+    color: var(--color-muted);
+
+    font-size: 1.1rem;
+}
+
+
+/* ==========================================================================
+   Menu-Inspired Section Heading
+   ========================================================================== */
+
+.menu-style-heading {
+    display: inline-block;
+
+    padding: 0.75rem 1.4rem;
+
+    background: var(--color-sage);
+
+    font-size: clamp(
+        1.05rem,
+        1.8vw,
+        1.45rem
+    );
+
+    font-weight: 500;
+
+    letter-spacing: -0.01em;
+}
+
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+    margin-top: 5rem;
+
+    background: var(--color-text);
+
+    color: var(--color-bg);
+}
+
+.site-footer-inner {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    margin: 0 auto;
+
+    padding: 3rem 0;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 3rem;
+
+    flex-wrap: wrap;
+}
+
+.site-footer p {
+    margin: 0.25rem 0 0;
+
+    color: #d7d7d0;
+}
+
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 980px) {
+
+    .site-header-inner {
+        grid-template-columns:
+            auto
+            auto;
+
+        padding: 1rem 0;
+    }
+
+    .site-nav {
+        grid-column: 1 / -1;
+
+        grid-row: 2;
+
+        justify-content: flex-start;
+
+        gap: 1rem 1.5rem;
+    }
+
+    .site-header-actions {
+        justify-self: end;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .site-header-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .site-brand {
+        justify-self: start;
+    }
+
+    .site-nav {
+        grid-column: auto;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 0.5rem;
+    }
+
+    .site-header-actions {
+        justify-self: stretch;
+
+        justify-content: space-between;
+    }
+
+    .site-book-button {
+        flex: 1;
+
+        max-width: 180px;
+    }
+
+    .site-main {
+        padding: 3rem 0;
+    }
+
+    .site-section {
+        padding: 3rem 0;
+    }
+
+}
+
+/* ==========================================================================
+   Home Page
+   ========================================================================== */
+
+.home-hero {
+    padding: 3rem 0 6rem;
+}
+
+.home-hero-inner {
+    min-height: calc(100vh - 110px);
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+
+    align-items: center;
+
+    gap: 5rem;
+}
+
+.home-hero-title {
+    margin: 0;
+
+    font-size: clamp(
+        3.8rem,
+        7vw,
+        7rem
+    );
+
+    line-height: 0.9;
+
+    font-weight: 500;
+
+    letter-spacing: -0.055em;
+}
+
+.home-hero-text {
+    max-width: 580px;
+
+    margin: 2rem 0 0;
+
+    color: var(--color-muted);
+
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 1rem;
+
+    margin-top: 2.25rem;
+}
+
+
+/* Buttons */
+
+.button-primary,
+.button-secondary {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+
+    padding: 0.8rem 1.5rem;
+
+    text-decoration: none;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.button-primary {
+    background: var(--color-sage);
+
+    border: 1px solid var(--color-sage);
+}
+
+.button-primary:hover {
+    background: var(--color-sage-soft);
+
+    border-color: var(--color-sage-dark);
+}
+
+.button-secondary {
+    background: transparent;
+
+    border: 1px solid var(--color-text);
+}
+
+.button-secondary:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+
+/* Temporary photo placeholders */
+
+.home-photo-placeholder,
+.home-food-image-placeholder {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-muted);
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-sage-soft),
+            #eeeade
+        );
+
+    border: 1px solid var(--color-border);
+}
+
+.home-photo-placeholder {
+    aspect-ratio: 4 / 5;
+
+    min-height: 500px;
+}
+
+.home-food-image-placeholder {
+    aspect-ratio: 4 / 3;
+}
+
+
+/* Intro */
+
+.home-intro {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    margin: 0 auto;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.home-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 5rem;
+}
+
+.home-section-title {
+    margin: 0;
+
+    font-size: clamp(
+        2.5rem,
+        5vw,
+        4.8rem
+    );
+
+    line-height: 1;
+
+    font-weight: 500;
+
+    letter-spacing: -0.04em;
+}
+
+.home-intro-copy {
+    max-width: 620px;
+
+    color: var(--color-muted);
+
+    font-size: 1.05rem;
+}
+
+.home-intro-copy p {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+}
+
+.text-link {
+    display: inline-block;
+
+    margin-top: 0.75rem;
+
+    color: var(--color-text);
+
+    text-decoration: none;
+
+    border-bottom: 1px solid var(--color-sage-dark);
+}
+
+
+/* Food */
+
+.home-food-section {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    margin: 0 auto;
+}
+
+.home-food-heading {
+    display: flex;
+
+    gap: 1rem;
+
+    margin-bottom: 2.5rem;
+}
+
+.home-food-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 2rem;
+}
+
+.home-food-feature {
+    margin: 0;
+}
+
+.home-food-copy {
+    padding-top: 1.4rem;
+}
+
+.home-food-copy h3 {
+    margin: 0;
+
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.home-food-copy p {
+    max-width: 520px;
+
+    margin: 0.6rem 0 0;
+
+    color: var(--color-muted);
+}
+
+
+/* Experience */
+
+.home-experience {
+    margin-top: 4rem;
+
+    padding: 6rem 0;
+
+    background: var(--color-sage);
+}
+
+.home-experience-inner {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 5rem;
+
+    align-items: end;
+}
+
+.home-experience h2 {
+    max-width: 650px;
+
+    margin: 0;
+
+    font-size: clamp(
+        2.8rem,
+        5vw,
+        5rem
+    );
+
+    line-height: 0.95;
+
+    font-weight: 500;
+
+    letter-spacing: -0.04em;
+}
+
+.home-experience p {
+    max-width: 520px;
+
+    margin: 0;
+
+    font-size: 1.05rem;
+}
+
+
+/* CTA */
+
+.home-cta {
+    padding: 6rem 0;
+}
+
+.home-cta-inner {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    margin: 0 auto;
+
+    display: flex;
+
+    align-items: end;
+    justify-content: space-between;
+
+    gap: 3rem;
+
+    border-top: 1px solid var(--color-border);
+
+    padding-top: 4rem;
+}
+
+.home-cta h2 {
+    margin: 0;
+
+    font-size: clamp(
+        2.5rem,
+        5vw,
+        4.5rem
+    );
+
+    line-height: 1;
+
+    font-weight: 500;
+
+    letter-spacing: -0.04em;
+}
+
+
+/* ==========================================================================
+   Home Responsive
+   ========================================================================== */
+
+@media (max-width: 900px) {
+
+    .home-hero-inner,
+    .home-intro-grid,
+    .home-experience-inner {
+        grid-template-columns: 1fr;
+
+        gap: 3rem;
+    }
+
+    .home-hero {
+        padding-top: 3rem;
+    }
+
+    .home-hero-visual {
+        max-width: 650px;
+    }
+
+    .home-food-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .home-hero-title {
+        font-size: clamp(
+            3rem,
+            16vw,
+            5rem
+        );
+    }
+
+    .home-photo-placeholder {
+        min-height: 360px;
+    }
+
+    .home-food-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+/* ==========================================================================
+   DIGITAL CATALOG MENU
+   Electronic version of the physical Home Antiparos menu
+   ========================================================================== */
+
+.catalog-menu {
+    width: min(1040px, calc(100% - 2rem));
+
+    margin: 0 auto;
+
+    padding: 3.5rem 0 6rem;
+}
+
+
+/* ==========================================================================
+   INTRO
+   ========================================================================== */
+
+.catalog-menu-intro {
+    margin-bottom: 2rem;
+
+    text-align: center;
+}
+
+.catalog-menu-intro h1 {
+    margin: 0;
+
+    font-size: clamp(3rem, 6vw, 5rem);
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    letter-spacing: -0.04em;
+}
+
+
+/* ==========================================================================
+   JUMP NAVIGATION
+   ========================================================================== */
+
+.catalog-jump-nav {
+    position: sticky;
+    top: 92px;
+
+    z-index: 80;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 0.75rem 1.75rem;
+
+    margin-bottom: 2rem;
+
+    padding: 0.85rem 1rem;
+
+    background: rgba(245, 243, 233, 0.96);
+
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+
+    backdrop-filter: blur(8px);
+}
+
+.catalog-jump-nav a {
+    color: var(--color-text);
+
+    font-size: 0.85rem;
+
+    text-decoration: none;
+}
+
+.catalog-jump-nav a:hover {
+    color: var(--color-sage-dark);
+}
+
+.catalog-jump-nav a {
+    color: var(--color-text);
+
+    font-size: 0.85rem;
+
+    text-decoration: none;
+}
+
+.catalog-jump-nav a:hover {
+    color: var(--color-sage-dark);
+}
+
+
+/* ==========================================================================
+   CATALOG PAGE
+   ========================================================================== */
+
+.catalog-page {
+    margin-bottom: 3rem;
+
+    padding: 2rem 2.25rem 2.5rem;
+
+    background: #fff;
+
+    border: 1px solid var(--color-border);
+
+    scroll-margin-top: 165px;
+}
+
+
+/* ==========================================================================
+   CATEGORY HEADER
+
+   This reproduces the distinctive graphic from the physical menu:
+   olive/sage title blocks with the vertical white gap in the middle.
+   ========================================================================== */
+
+.catalog-heading {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        72px
+        minmax(0, 1fr);
+
+    margin:
+        -2rem
+        -2.25rem
+        1.75rem;
+}
+
+.catalog-heading-side {
+    min-height: 82px;
+
+    display: flex;
+    align-items: flex-end;
+
+    padding:
+        1.2rem
+        1.5rem;
+
+    background: var(--color-sage);
+
+    color: var(--color-text);
+
+    font-size: 1.65rem;
+
+    font-weight: 500;
+
+    line-height: 1.1;
+}
+
+.catalog-heading-gr {
+    justify-content: flex-end;
+
+    text-align: right;
+}
+
+.catalog-heading-en {
+    justify-content: flex-start;
+
+    text-align: left;
+}
+
+.catalog-heading-gap {
+    background: #fff;
+}
+
+.catalog-heading-small {
+    margin-top: 0;
+}
+
+.catalog-heading-side small {
+    margin-left: 0.4rem;
+
+    font-size: 0.65em;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   TWO LANGUAGE COLUMNS
+   ========================================================================== */
+
+.catalog-columns {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 4.5rem;
+}
+
+.catalog-column {
+    min-width: 0;
+}
+
+.catalog-column-gr {
+    text-align: right;
+}
+
+.catalog-column-en {
+    text-align: left;
+}
+
+
+/* ==========================================================================
+   ITEMS
+   ========================================================================== */
+
+.catalog-item {
+    position: relative;
+
+    min-height: 67px;
+
+    margin-bottom: 0.8rem;
+}
+
+.catalog-item:last-child {
+    margin-bottom: 0;
+}
+
+.catalog-item-title {
+    display: flex;
+
+    align-items: baseline;
+    justify-content: space-between;
+
+    gap: 0.75rem;
+}
+
+.catalog-column-gr .catalog-item-title {
+    flex-direction: row;
+}
+
+.catalog-item strong {
+    color: var(--color-text);
+
+    font-size: 0.98rem;
+
+    font-weight: 650;
+
+    line-height: 1.25;
+}
+
+.catalog-item p {
+    margin: 0.12rem 0 0;
+
+    color: #70716e;
+
+    font-size: 0.78rem;
+
+    line-height: 1.32;
+}
+
+.catalog-price {
+    flex: 0 0 auto;
+
+    color: var(--color-text);
+
+    font-size: 0.9rem;
+
+    font-weight: 650;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   VEGETARIAN MARK
+   ========================================================================== */
+
+.catalog-vegetarian {
+    position: absolute;
+
+    right: -1rem;
+    top: 1rem;
+
+    color: #6c9a52;
+
+    font-size: 1.15rem;
+
+    line-height: 1;
+}
+
+
+/* ==========================================================================
+   SUBHEADINGS
+   ========================================================================== */
+
+.catalog-subsection {
+    margin-bottom: 2rem;
+}
+
+.catalog-subsection:last-child {
+    margin-bottom: 0;
+}
+
+.catalog-subheading {
+    margin: 0 0 0.75rem;
+
+    font-size: 1rem;
+
+    font-weight: 700;
+}
+
+
+/* ==========================================================================
+   EXTRAS
+   ========================================================================== */
+
+.catalog-extras {
+    width: min(640px, 100%);
+
+    margin: 2rem auto 0;
+
+    padding: 0.75rem 0;
+
+    border-top: 1px solid var(--color-text);
+    border-bottom: 1px solid var(--color-text);
+}
+
+.catalog-extra-title {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    margin-bottom: 0.65rem;
+
+    font-size: 0.85rem;
+
+    font-weight: 700;
+}
+
+.catalog-extra-title span:first-child {
+    text-align: right;
+
+    padding-right: 2rem;
+}
+
+.catalog-extra-title span:last-child {
+    text-align: left;
+
+    padding-left: 2rem;
+}
+
+.catalog-extra-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
+    gap: 1rem;
+
+    margin: 0.3rem 0;
+
+    font-size: 0.82rem;
+}
+
+.catalog-extra-row span:first-child {
+    text-align: right;
+}
+
+.catalog-extra-row span:last-child {
+    text-align: left;
+}
+
+
+/* ==========================================================================
+   DRINKS
+   ========================================================================== */
+
+.catalog-drink-section {
+    margin-bottom: 3rem;
+}
+
+.catalog-drink-section:last-child {
+    margin-bottom: 0;
+}
+
+.catalog-simple-row {
+    min-height: 30px;
+
+    display: flex;
+
+    align-items: baseline;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    font-size: 0.85rem;
+}
+
+.catalog-simple-row strong {
+    font-size: 0.85rem;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   ALLERGY / INFORMATION NOTE
+   ========================================================================== */
+
+.catalog-allergy-note {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 4rem;
+
+    padding: 2rem 2.5rem;
+
+    background: #fff;
+
+    border: 1px solid var(--color-border);
+
+    color: #777873;
+
+    font-size: 0.65rem;
+
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 760px) {
+
+    .catalog-menu {
+        width: min(100% - 1rem, 1040px);
+
+        padding-top: 2rem;
+    }
+
+
+    .catalog-page {
+        padding:
+            1.25rem
+            1rem
+            2rem;
+    }
+
+
+    .catalog-heading {
+        grid-template-columns:
+            minmax(0, 1fr)
+            36px
+            minmax(0, 1fr);
+
+        margin:
+            -1.25rem
+            -1rem
+            1.5rem;
+    }
+
+
+    .catalog-heading-side {
+        min-height: 66px;
+
+        padding: 0.9rem;
+
+        font-size: 1.15rem;
+    }
+
+
+    /*
+     * Mobile keeps both languages,
+     * but places them vertically for readability.
+     */
+
+    .catalog-columns {
+        grid-template-columns: 1fr;
+
+        gap: 2rem;
+    }
+
+
+    .catalog-column-gr {
+        padding-bottom: 2rem;
+
+        border-bottom: 1px solid var(--color-border);
+    }
+
+
+    .catalog-column-en {
+        text-align: left;
+    }
+
+
+    .catalog-column-gr .catalog-item {
+        text-align: right;
+    }
+
+
+    .catalog-vegetarian {
+        right: 0;
+    }
+
+
+    .catalog-allergy-note {
+        grid-template-columns: 1fr;
+
+        gap: 2rem;
+
+        padding: 1.5rem;
+    }
+
+    .catalog-jump-nav {
+        top: 0;
+
+        justify-content: flex-start;
+
+        flex-wrap: nowrap;
+
+        overflow-x: auto;
+
+        scrollbar-width: none;
+    }
+
+    .catalog-jump-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .catalog-jump-nav a {
+        flex: 0 0 auto;
+    }
+
+}
+
+/* ==========================================================================
+   STORY PAGE
+   ========================================================================== */
+
+.story-page {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    margin: 0 auto;
+}
+
+
+/* Hero */
+
+.story-hero {
+    padding: 4rem 0 6rem;
+}
+
+.story-hero-inner {
+    display: grid;
+
+    grid-template-columns: 0.9fr 1.1fr;
+
+    gap: 5rem;
+
+    align-items: center;
+}
+
+.story-hero-copy h1 {
+    margin: 0;
+
+    font-size: clamp(
+        3.6rem,
+        7vw,
+        6.5rem
+    );
+
+    line-height: 0.92;
+
+    font-weight: 500;
+
+    letter-spacing: -0.05em;
+}
+
+.story-lead {
+    max-width: 580px;
+
+    margin: 2rem 0 0;
+
+    color: var(--color-muted);
+
+    font-size: 1.15rem;
+
+    line-height: 1.7;
+}
+
+.story-photo-placeholder {
+    min-height: 560px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-sage-soft),
+            #eeeade
+        );
+
+    border: 1px solid var(--color-border);
+
+    color: var(--color-muted);
+}
+
+
+/* Main sections */
+
+.story-section {
+    padding: 4.5rem 0;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.story-grid {
+    display: grid;
+
+    grid-template-columns: 0.28fr 1fr;
+
+    gap: 4rem;
+}
+
+.story-copy {
+    max-width: 720px;
+}
+
+.story-copy h2 {
+    margin: 0 0 1.5rem;
+
+    font-size: clamp(
+        2.4rem,
+        4vw,
+        4rem
+    );
+
+    line-height: 1;
+
+    font-weight: 500;
+
+    letter-spacing: -0.035em;
+}
+
+.story-copy p {
+    margin: 0 0 1.25rem;
+
+    color: var(--color-muted);
+
+    font-size: 1.05rem;
+
+    line-height: 1.7;
+}
+
+
+/* Highlight */
+
+.story-highlight {
+    margin: 2rem 0;
+
+    padding: 5rem 0;
+
+    background: var(--color-sage);
+}
+
+.story-highlight-inner {
+    width: min(
+        var(--container-width),
+        calc(100% - 4rem)
+    );
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 5rem;
+}
+
+.story-highlight h2 {
+    margin: 0;
+
+    font-size: clamp(
+        2.8rem,
+        5vw,
+        5rem
+    );
+
+    line-height: 0.95;
+
+    font-weight: 500;
+
+    letter-spacing: -0.04em;
+}
+
+.story-highlight p {
+    max-width: 560px;
+
+    margin: 0 0 1.25rem;
+
+    font-size: 1.05rem;
+
+    line-height: 1.65;
+}
+
+
+/* CTA */
+
+.story-cta {
+    padding: 5rem 0 6rem;
+}
+
+.story-cta-inner {
+    display: flex;
+
+    align-items: end;
+    justify-content: space-between;
+
+    gap: 3rem;
+
+    padding-top: 4rem;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.story-cta h2 {
+    margin: 0;
+
+    font-size: clamp(
+        2.6rem,
+        5vw,
+        4.5rem
+    );
+
+    line-height: 1;
+
+    font-weight: 500;
+
+    letter-spacing: -0.04em;
+}
+
+.story-cta-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 1rem;
+}
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .story-hero-inner,
+    .story-grid,
+    .story-highlight-inner {
+        grid-template-columns: 1fr;
+
+        gap: 3rem;
+    }
+
+    .story-photo-placeholder {
+        min-height: 420px;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .story-hero {
+        padding-top: 3rem;
+    }
+
+    .story-photo-placeholder {
+        min-height: 320px;
+    }
+
+    .story-cta-inner {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+}
+
+/* ==========================================================================
+   CONTACT PAGE
+   ========================================================================== */
+
+.contact-page {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    margin: 0 auto;
+}
+
+
+/* Hero */
+
+.contact-hero {
+    padding: 4rem 0 5rem;
+}
+
+.contact-hero-inner {
+    display: grid;
+
+    grid-template-columns: 1fr 0.7fr;
+
+    gap: 5rem;
+
+    align-items: end;
+}
+
+.contact-hero h1 {
+    margin: 0;
+
+    font-size: clamp(
+        3.8rem,
+        7vw,
+        6.5rem
+    );
+
+    line-height: 0.92;
+
+    font-weight: 500;
+
+    letter-spacing: -0.05em;
+}
+
+.contact-intro {
+    max-width: 520px;
+}
+
+.contact-intro p {
+    margin: 0 0 1.5rem;
+
+    color: var(--color-muted);
+
+    font-size: 1.05rem;
+
+    line-height: 1.65;
+}
+
+
+/* Details */
+
+.contact-details {
+    padding: 3.5rem 0;
+
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.contact-details-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 0;
+}
+
+.contact-detail {
+    min-height: 180px;
+
+    padding: 2rem;
+
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.contact-detail:nth-child(2n) {
+    border-right: 0;
+}
+
+.contact-detail:nth-last-child(-n + 2) {
+    border-bottom: 0;
+}
+
+.contact-label {
+    margin: 0 0 1.5rem;
+
+    color: var(--color-sage-dark);
+
+    font-size: 0.75rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+
+    text-transform: uppercase;
+}
+
+.contact-detail h2 {
+    margin: 0;
+
+    font-size: clamp(
+        1.5rem,
+        2.6vw,
+        2.4rem
+    );
+
+    font-weight: 500;
+
+    letter-spacing: -0.025em;
+}
+
+.contact-detail h2 a {
+    text-decoration: none;
+}
+
+.contact-detail p:last-child {
+    color: var(--color-muted);
+}
+
+
+/* Hours + Map */
+
+.contact-hours-map {
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    gap: 4rem;
+
+    padding: 4rem 0;
+}
+
+.contact-hours h2 {
+    margin: 0 0 2rem;
+
+    font-size: clamp(
+        2.5rem,
+        4vw,
+        4rem
+    );
+
+    line-height: 1;
+
+    font-weight: 500;
+
+    letter-spacing: -0.04em;
+}
+
+.opening-hours-list {
+    border-top: 1px solid var(--color-border);
+}
+
+.opening-hours-list > div {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 2rem;
+
+    padding: 0.8rem 0;
+
+    border-bottom: 1px solid var(--color-border);
+
+    font-size: 0.95rem;
+}
+
+.opening-hours-list span:last-child {
+    color: var(--color-muted);
+}
+
+.contact-hours-note {
+    margin: 1rem 0 0;
+
+    color: var(--color-muted);
+
+    font-size: 0.8rem;
+}
+
+
+/* Map placeholder */
+
+.contact-map-placeholder {
+    min-height: 480px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: var(--color-sage-soft);
+
+    border: 1px solid var(--color-border);
+
+    color: var(--color-muted);
+}
+
+
+/* CTA */
+
+.contact-cta {
+    display: flex;
+
+    align-items: end;
+    justify-content: space-between;
+
+    gap: 3rem;
+
+    padding: 4rem 0 6rem;
+
+    border-top: 1px solid var(--color-border);
+}
+
+.contact-cta h2 {
+    margin: 0;
+
+    font-size: clamp(
+        2.8rem,
+        5vw,
+        4.7rem
+    );
+
+    line-height: 1;
+
+    font-weight: 500;
+
+    letter-spacing: -0.04em;
+}
+
+
+/* Responsive */
+
+@media (max-width: 850px) {
+
+    .contact-hero-inner,
+    .contact-hours-map {
+        grid-template-columns: 1fr;
+
+        gap: 3rem;
+    }
+
+    .contact-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-detail {
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .contact-detail:nth-last-child(-n + 2) {
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .contact-detail:last-child {
+        border-bottom: 0;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .contact-hero {
+        padding-top: 3rem;
+    }
+
+    .contact-map-placeholder {
+        min-height: 320px;
+    }
+
+    .contact-cta {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+}
+
+.contact-map-link {
+    display: block;
+
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-map-content {
+    display: grid;
+
+    justify-items: center;
+
+    gap: 1rem;
+
+    padding: 2rem;
+
+    text-align: center;
+}
+
+.contact-map-label {
+    color: var(--color-sage-dark);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+
+    text-transform: uppercase;
+}
+
+.contact-map-content strong {
+    font-size: 1.5rem;
+
+    font-weight: 500;
+
+    line-height: 1.35;
+}
+
+.contact-map-action {
+    padding-bottom: 0.15rem;
+
+    border-bottom: 1px solid var(--color-text);
+
+    font-size: 0.9rem;
+}
+
+.contact-map-link:hover .contact-map-placeholder {
+    background: var(--color-sage);
+}
+
+/* ==========================================================================
+   HOME IMAGES
+   ========================================================================== */
+
+.home-photo-placeholder,
+.home-food-image-placeholder {
+    overflow: hidden;
+}
+
+.home-hero-image,
+.home-food-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.home-hero-image {
+    min-height: 100%;
+}
+
+/* ==========================================================================
+   STORY IMAGE
+   ========================================================================== */
+
+.story-photo-placeholder {
+    overflow: hidden;
+}
+
+.story-hero-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}

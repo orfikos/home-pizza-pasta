@@ -1,0 +1,492 @@
+/* ==========================================================================
+   RESERVATIONS — HOME ANTIPAROS
+   ========================================================================== */
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+/* ==========================================================================
+   PAGE
+   ========================================================================== */
+
+.reservation-page {
+    width: min(
+        var(--container-width),
+        calc(100% - 2rem)
+    );
+
+    max-width: none;
+
+    margin: 0 auto;
+
+    padding: 4rem 0 6rem;
+}
+
+.reservation-card {
+    width: 100%;
+
+    max-width: none;
+
+    margin: 0;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+
+    box-shadow: none;
+}
+
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.reservation-header {
+    width: 100%;
+    max-width: 760px;
+
+    margin: 0 0 3.5rem;
+
+    padding: 0;
+
+    text-align: left;
+}
+
+.reservation-header .eyebrow {
+    margin: 0 0 0.9rem;
+
+    color: var(--color-sage-dark);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+
+    text-transform: uppercase;
+}
+
+.reservation-header h1 {
+    margin: 0;
+
+    color: var(--color-text);
+
+    font-size: clamp(
+        3.5rem,
+        7vw,
+        6rem
+    );
+
+    font-weight: 400;
+
+    line-height: 0.95;
+
+    letter-spacing: -0.05em;
+}
+
+.reservation-header > p:last-child {
+    max-width: 620px;
+
+    margin: 1.4rem 0 0;
+
+    color: var(--color-muted);
+
+    font-size: 1.05rem;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   SEARCH FORM
+   ========================================================================== */
+
+.reservation-search-form {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: end;
+
+    gap: 1.5rem;
+
+    margin: 0;
+
+    padding: 2rem;
+
+    background: var(--color-surface);
+
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+
+/* ==========================================================================
+   FORM GROUPS
+   ========================================================================== */
+
+.form-group {
+    display: grid;
+
+    gap: 0.5rem;
+}
+
+.form-group label {
+    color: var(--color-text);
+
+    font-size: 0.9rem;
+
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    min-height: 52px;
+
+    padding: 0.8rem 1rem;
+
+    color: var(--color-text);
+
+    background: #fff;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 0;
+
+    outline: none;
+
+    transition:
+        border-color var(--transition-fast),
+        background var(--transition-fast);
+}
+
+.form-group textarea {
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-sage-dark);
+
+    background: #fdfdf9;
+}
+
+
+/* ==========================================================================
+   PRIMARY BUTTON
+   ========================================================================== */
+
+.primary-button {
+    min-height: 52px;
+
+    padding: 0.9rem 1.6rem;
+
+    color: var(--color-text);
+
+    background: var(--color-sage);
+
+    border: 1px solid var(--color-sage);
+
+    border-radius: 0;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.primary-button:hover {
+    background: var(--color-sage-soft);
+
+    border-color: var(--color-sage-dark);
+}
+
+.reservation-search-form .primary-button {
+    grid-column: auto;
+
+    width: auto;
+
+    min-width: 190px;
+}
+
+
+/* ==========================================================================
+   LARGE GROUP MESSAGE
+   ========================================================================== */
+
+.large-group-message {
+    margin: 1rem 0 0;
+
+    color: var(--color-muted);
+
+    font-size: 0.85rem;
+
+    text-align: left;
+}
+
+
+/* ==========================================================================
+   AVAILABILITY
+   ========================================================================== */
+
+.availability-result {
+    margin-top: 3rem;
+}
+
+.availability-result:empty {
+    display: none;
+}
+
+.availability-result h2 {
+    margin: 0 0 1.5rem;
+
+    color: var(--color-text);
+
+    font-size: clamp(
+        2rem,
+        4vw,
+        3rem
+    );
+
+    font-weight: 400;
+
+    letter-spacing: -0.03em;
+}
+
+.availability-result p {
+    color: var(--color-muted);
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================================================
+   SLOT GRID
+   ========================================================================== */
+
+.slot-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(110px, 1fr));
+
+    gap: 0.75rem;
+}
+
+.slot-button {
+    min-height: 50px;
+
+    padding: 0.75rem 1rem;
+
+    color: var(--color-text);
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 0;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.slot-button:hover {
+    background: var(--color-sage-soft);
+
+    border-color: var(--color-sage-dark);
+}
+
+.slot-button.selected {
+    background: var(--color-sage);
+
+    border-color: var(--color-sage-dark);
+
+    outline: none;
+}
+
+.selected-time-message {
+    margin-top: 1rem;
+
+    color: var(--color-text);
+
+    font-weight: 600;
+}
+
+
+/* ==========================================================================
+   RESERVATION DETAILS
+   ========================================================================== */
+
+.reservation-details-section {
+    margin-top: 4rem;
+
+    padding: 2.5rem;
+
+    background: var(--color-surface);
+
+    border-top: 5px solid var(--color-sage);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
+}
+
+.reservation-details-section[hidden] {
+    display: none;
+}
+
+.reservation-details-section h2 {
+    margin: 0 0 0.75rem;
+
+    color: var(--color-text);
+
+    font-size: clamp(
+        2rem,
+        4vw,
+        3rem
+    );
+
+    font-weight: 400;
+
+    letter-spacing: -0.03em;
+}
+
+#reservation-summary {
+    margin: 0 0 2rem;
+
+    color: var(--color-muted);
+
+    font-size: 0.95rem;
+}
+
+
+/* ==========================================================================
+   DETAILS FORM
+   ========================================================================== */
+
+#reservation-details-form {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 1.5rem;
+}
+
+#reservation-details-form .form-group:last-of-type {
+    grid-column: 1 / -1;
+}
+
+#reservation-details-form .primary-button {
+    grid-column: 1 / -1;
+}
+
+#customer-notes {
+    width: 100%;
+
+    resize: vertical;
+
+    padding: 0.8rem 1rem;
+
+    color: var(--color-text);
+
+    background: #fff;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: 0;
+
+    font: inherit;
+}
+
+.optional-label {
+    margin-left: 0.35rem;
+
+    color: var(--color-muted);
+
+    font-size: 0.75rem;
+
+    font-weight: 400;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 800px) {
+
+    .reservation-search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .reservation-search-form .primary-button {
+        grid-column: 1 / -1;
+
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .reservation-page {
+        padding: 2.5rem 0 4rem;
+    }
+
+    .reservation-header {
+        margin-bottom: 2.5rem;
+    }
+
+    .reservation-search-form {
+        grid-template-columns: 1fr;
+
+        padding: 1.25rem;
+    }
+
+    .reservation-search-form .primary-button {
+        grid-column: 1;
+    }
+
+    #reservation-details-form {
+        grid-template-columns: 1fr;
+    }
+
+    #reservation-details-form .form-group:last-of-type,
+    #reservation-details-form .primary-button {
+        grid-column: 1;
+    }
+
+    .reservation-details-section {
+        padding: 1.5rem;
+    }
+
+    .slot-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
